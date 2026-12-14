@@ -7,12 +7,12 @@ html body.portfolio-home .header{background:#0d0e10f5;color:#faf8ef;border:0;pos
 .studio-title{position:relative;width:max-content;margin:auto;font-size:min(11.5vw,174px)}
 .studio-title h1{font:900 1em/.83 Satoshi,Arial,sans-serif;letter-spacing:-.063em;text-transform:uppercase;color:inherit}
 .studio-title .badge{position:absolute;width:.66em;height:.66em;border-radius:26%;box-shadow:0 6px 20px #0005}
-.studio-title .portrait{top:-19%;left:7%;border-radius:50%;object-fit:cover;border:2px solid #ffffff70;transform:rotate(-10deg)}
-.studio-title .framer{top:-28%;right:6%;transform:rotate(9deg);background:linear-gradient(135deg,#37dbee,#0676f3);border:1px solid #ffffff47}
+.studio-title .portrait{top:-10%;left:8%;border-radius:50%;object-fit:cover;border:2px solid #ffffff70;transform:rotate(-10deg)}
+.studio-title .code{top:-15%;right:8%;transform:rotate(9deg);background:linear-gradient(135deg,#37dbee,#0676f3);border:1px solid #ffffff47}
 .studio-title .figma{bottom:-18%;right:5%;transform:rotate(10deg);background:#1c1d21;border:1px solid #ffffff32}
 .studio-title .hand{width:.44em;height:.44em;bottom:-14%;left:4%;transform:rotate(-12deg);box-shadow:none}
-.signature{font:italic clamp(34px,4.1vw,68px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(20px,2vw,36px) auto 10px}
-.studio-description{font-size:clamp(14px,1.22vw,20px);line-height:1.5;color:#d0d0d2;margin:auto;max-width:92%;text-wrap:balance}
+.signature{font:italic clamp(28px,3.8vw,60px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(26px,3.3vw,58px) auto 10px}
+.studio-description{font-size:clamp(14px,1.22vw,20px);line-height:1.5;color:#d0d0d2;margin:auto;max-width:min(92%,54ch);text-wrap:balance}
 .studio-actions{display:flex;gap:12px;justify-content:center;margin:30px auto clamp(40px,4.6vw,82px)}
 .studio-actions>*{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50px;font-size:14px;font-weight:600;padding:14px 27px;border:1px solid #ffffff55;transition:transform .2s}
 .studio-actions button{background:#faf8ef;color:#131416}
@@ -28,9 +28,21 @@ html body.portfolio-home .header{background:#0d0e10f5;color:#faf8ef;border:0;pos
 @media(max-width:760px){
 .portfolio-home{--card:80vw}
 .studio-title{font-size:16vw}
+.signature{font-size:min(7.5vw,38px)}
 .studio-actions>*{font-size:13px;padding:12px 18px}
 .studio-hero{padding:155px 0 34px}
 .studio-description{max-width:85%}
 .studio-title .badge{width:.73em;height:.73em}
 .studio-title .hand{width:.5em;height:.5em}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .studio-title .badge{animation:studio-float 8s ease-in-out infinite}
+ .studio-title .code{animation-duration:9s;animation-delay:-4s}
+ .studio-title .figma{animation-duration:7s;animation-delay:-2s}
+ .studio-title .hand{animation-duration:10s;animation-delay:-6s}
+}
+@keyframes studio-float{
+ 0%,100%{translate:0 .055em;rotate:-2deg}
+ 50%{translate:0 -.055em;rotate:2deg}
 }
