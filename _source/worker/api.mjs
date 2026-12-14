@@ -53,6 +53,16 @@ export function createAPI(seed){
    }
    data.curatedOrderV1=true;
   }
+  if(!data.homepageVideosV1){
+   for(const project of data.projects){
+    const original=seed.projects.find(p=>p.id===project.id);
+    if(!project.video && original?.image.endsWith('-preview.jpg')){
+     project.video=original.video;
+     if(!project.image?.startsWith('/media/'))project.image=original.image;
+    }
+   }
+   data.homepageVideosV1=true;
+  }
   return data}
  return async function api(request,env){
  const path=new URL(request.url).pathname;
