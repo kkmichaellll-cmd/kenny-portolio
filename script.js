@@ -40,12 +40,14 @@ $$('[data-social]').forEach(button=>button.addEventListener('click',()=>{$('#soc
 let previewsPaused=reducedMotion.matches;
 const previewVisibility=new Map();
 const previewVideos=$$('.project-preview');
+const previewSpeed=1.4;
+previewVideos.forEach(video=>{video.defaultPlaybackRate=previewSpeed});
 function updatePreviewPlayback(){
  if(typeof previewVideos==='undefined')return;
  const overlayOpen=!!$('dialog[open]');
  previewVideos.forEach(video=>{
   const shouldPlay=!previewsPaused&&!document.hidden&&!overlayOpen&&previewVisibility.get(video);
-  if(shouldPlay){if(!video.getAttribute('src')){video.src=video.dataset.src;video.load()}video.muted=true;video.play().catch(()=>{});}else video.pause();
+  if(shouldPlay){if(!video.getAttribute('src')){video.src=video.dataset.src;video.load()}video.muted=true;video.playbackRate=previewSpeed;video.play().catch(()=>{});}else video.pause();
  });
 }
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>previewVisibility.set(entry.target,entry.isIntersecting));updatePreviewPlayback()},{threshold:.12});previewVideos.forEach(video=>observer.observe(video));}else{previewVideos.forEach(video=>previewVisibility.set(video,true));}
