@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';import {createAPI} from '../worker/api.mjs';
+let stored=null,etag=0;const files=new Map();const BUCKET={get:async key=>key==='portfolio/content.json'?(stored?{json:async()=>JSON.parse(stored),etag:String(etag)}:null):files.get(key),put:async(key,value,options)=>{if(key!=='portfolio/content.json'){files.set(key,{body:value,httpMetadata:options.httpMetadata});return {etag:'file'}}if(options.onlyIf.etagMatches&&options.onlyIf.etagMatches!==String(etag))return null;stored=value;etag++;return {etag:String(etag)}}};
+const seed={projects:[],shots:[],revision:0},env={BUCKET,ADMIN_EMAIL:'owner@example.com'},api=createAPI(seed),base='https://portfolio.example';
+const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'owner@example.com',Origin:base};
+async function req(path,method='GET',body,headers={}){return api(new Request(base+path,{method,headers,...(body?{body:JSON.stringify(body)}:{})}),env)}
+assert.equal((await req('/api/admin/content')).status,403);
+assert.equal((await req('/api/admin/content','GET',null,{'oai-authenticated-user-id':'other','oai-authenticated-user-email':'other@example.com'})).status,403);
+assert.equal((await req('/api/admin/item','PUT',{}, {...owner,Origin:'https://evil.example'})).status,403);
+const item={id:'test',name:'My project',image:'https://example.com/test.jpg',published:false,order:1};
+let r=await req('/api/admin/item','PUT',{kind:'projects',revision:0,item},owner);assert.equal(r.status,200);
+assert.equal((await (await req('/api/content')).json()).projects.length,0);
+r=await req('/api/admin/item','PUT',{kind:'projects',revision:1,item:{...item,published:true}},owner);assert.equal(r.status,200);
+assert.equal((await (await req('/api/content')).json()).projects[0].name,'My project');
+assert.equal((await req('/api/admin/item','PUT',{kind:'projects',revision:0,item},owner)).status,409);
+assert.equal((await req('/api/admin/item','PUT',{kind:'shots',revision:2,item:{id:'shot',src:'javascript:alert(1)'}},owner)).status,400);
+const fd=new FormData();fd.append('file',new Blob(['<svg/>'],{type:'image/svg+xml'}),'bad.svg');assert.equal((await api(new Request(base+'/api/admin/upload',{method:'POST',headers:owner,body:fd}),env)).status,400);
+assert.equal((await req('/api/content')).headers.get('Access-Control-Allow-Origin'),'*');
+console.log('PASS: owner authorization, CSRF, persistence, draft visibility, publication, stale saves, URL and upload validation.');
+const hero={id:'hero-test',src:'https://example.com/hero.jpg',alt:'Hero test',published:true,order:3};
+r=await req('/api/admin/item','PUT',{kind:'hero',revision:2,item:hero},owner);assert.equal(r.status,200);
+let publicData=await (await req('/api/content')).json();assert.equal(publicData.hero[0].src,hero.src);assert.equal(publicData.shots.length,0);
+r=await req('/api/admin/item','PUT',{kind:'hero',revision:3,item:{...hero,src:'https://example.com/replacement.jpg',published:false}},owner);assert.equal(r.status,200);assert.equal((await (await req('/api/content')).json()).hero.length,0);
+const legacyAPI=createAPI({revision:0,projects:[],shots:[{id:'shot-old',src:'assets/shot.png',hero:true,published:true}],heroDefaults:[{id:'hero-old',src:'assets/case.png',published:true,order:0}]});
+const legacy=await (await legacyAPI(new Request(base+'/api/content'),{BUCKET:{get:async()=>null}})).json();assert.equal(legacy.hero.length,2);assert.equal(legacy.shots.length,1);
+console.log('PASS: hero migration, independent publication, replacement and hiding.');

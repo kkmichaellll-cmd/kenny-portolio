@@ -1,0 +1,6 @@
+import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync,readdirSync} from 'node:fs';
+rmSync('dist',{recursive:true,force:true});mkdirSync('dist/server',{recursive:true});cpSync('web','dist/client',{recursive:true});
+const files={};for(const name of readdirSync('web'))if(/\.(html|css|js|json)$/.test(name))files['/'+name]=readFileSync('web/'+name,'utf8');
+const api=readFileSync('worker/api.mjs','utf8').replaceAll('export function','function');
+const seed=readFileSync('worker/seed.json','utf8');
+writeFileSync('dist/server/index.js',api+`\nconst seed=${seed};const files=${JSON.stringify(files)};const api=createAPI(seed);\nexport default {async fetch(request,env){const res=await api(request,env);if(res)return res;let path=new URL(request.url).pathname;if(path==='/')path='/index.html';if(path==='/admin')path='/admin.html';if(files[path]!==undefined){const type=path.endsWith('.html')?'text/html':path.endsWith('.css')?'text/css':path.endsWith('.json')?'application/json':'text/javascript';return new Response(files[path],{headers:{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}})}if(env.ASSETS)return env.ASSETS.fetch(request);return new Response('Not found',{status:404})}};`);

@@ -1,0 +1,1 @@
+Upload the extracted site files except _source to Vercel. Content and admin use the existing hosted backend. To rebuild the worker copy frontend files to _source/web and run npm run build from _source.

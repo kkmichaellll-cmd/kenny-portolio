@@ -1,0 +1,4 @@
+import http from 'node:http';import {readFile,stat} from 'node:fs/promises';import path from 'node:path';
+const root=path.resolve('web'),types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.mp4':'video/mp4','.webp':'image/webp'};
+const args=process.argv;const port=Number(process.env.PORT||args[args.indexOf('--port')+1])||3000;
+http.createServer(async(req,res)=>{try{let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(pathname==='/')pathname='/index.html';const file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}await stat(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(await readFile(file))}catch{res.writeHead(404).end('Not found')}}).listen(port,'0.0.0.0',()=>console.log(`Preview on ${port}`));

@@ -234,3 +234,25 @@ body{background:white}.header{height:78px;background:#ffffffed;border-bottom:0}.
 /* Hero carousel now occupies the full stage without central overlays. */
 .project-playground .hero-shots-window{z-index:2}
 .project-playground:before{inset:55% 0 -20px}
+
+/* Show the opening screen in previews and the complete designs in the article. */
+.project-image img[src$="/frontline/home.jpg"],#gallery-image[src$="/frontline/home.jpg"]{aspect-ratio:1.74;object-fit:cover;object-position:center top;width:100%;height:auto}
+.project-image:has(img[src$="/frontline/home.jpg"]){aspect-ratio:4/3;display:grid;align-items:center;padding:6%;background:#dfe3db}
+.project-image img[src$="/frontline/home.jpg"]{border-radius:4px;box-shadow:0 8px 22px #14261b26}
+.modal-case-figure img[src*="/frontline/"]{width:auto;max-width:100%;margin-inline:auto}
+
+#services .accordion h3 button{grid-template-columns:minmax(0,1fr) auto}
+#services .accordion-panel p{padding-left:0}
+#process .process-grid h3{margin-top:0}
+.playful-hero .roles{text-wrap:balance}
+
+.project-image img[src$="/harvcoop-hero.jpg"]{object-fit:contain;background:#f8f9f3}
+
+.project-image img[src$="/ruvara-hero.jpg"]{object-fit:contain;background:#f6e8ec}
+
+.project-image img[src$="outlaw-live-categories.jpg"]{object-fit:contain;background:white}
+
+.project-image img[src$="/eavie-hero.jpg"]{object-fit:contain;background:#754d9d}
+.project-image img[src$="/samnet-hero.jpg"]{object-fit:contain;background:#080e21}
+
+.project-image img[src$="/healthinvest-hero.jpg"]{object-fit:contain;background:#e8eef4}

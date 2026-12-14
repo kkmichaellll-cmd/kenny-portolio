@@ -3,8 +3,8 @@
 window.PORTFOLIO_API='https://kenny-michael-editorial.thekenmichael.chatgpt.site';
 window.portfolioReady=(async()=>{
  let data;
- try{const r=await fetch(window.PORTFOLIO_API+'/api/content',{cache:'no-store'});if(!r.ok)throw Error();data=await r.json();}
- catch(_){const r=await fetch('content-fallback.json');data=await r.json();}
+ try{const r=await fetch(window.PORTFOLIO_API+'/api/content',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();data=await r.json();}
+ catch(_){if(window.portfolioFallback)data=window.portfolioFallback;else{const r=await fetch('content-fallback.json');data=await r.json();}}
  window.portfolioContent=data;
  const populate=(container,cls)=>{if(!container)return;container.replaceChildren();data.shots.forEach(s=>{const box=document.createElement('div');box.className=cls;const img=document.createElement('img');img.src=s.src;img.alt=s.alt||'UI design';img.loading='lazy';box.append(img);container.append(box)})};
  populate(document.querySelector('.shots-track'),'shot-slide');
