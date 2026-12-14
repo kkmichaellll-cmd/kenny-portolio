@@ -3,18 +3,18 @@ html body.portfolio-home .header{background:var(--paper);background:color-mix(in
 .portfolio-home .header :is(.wordmark,.desktop-nav a,.theme-toggle,.nav-cta,summary){color:var(--ink);background:transparent}
 .portfolio-home .header .nav-cta,.portfolio-home .theme-toggle{border:1px solid var(--line);border-radius:40px}
 .portfolio-home .page-menu nav{color:var(--ink)}
-.studio-hero{background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--ink) 7%,transparent) 0,transparent 57%),var(--paper);color:var(--ink);text-align:center;overflow:hidden;padding:clamp(158px,12vw,220px) 0 52px}
-.studio-title{position:relative;width:max-content;margin:auto;font-size:min(11.5vw,174px)}
+.studio-hero{background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--ink) 7%,transparent) 0,transparent 57%),var(--paper);color:var(--ink);text-align:center;overflow:hidden;padding:clamp(122px,15svh,170px) 0 52px}
+.studio-title{position:relative;width:max-content;margin:auto;font-size:min(10.3vw,16svh,154px)}
 .studio-title h1{font:900 1em/.83 Satoshi,Arial,sans-serif;letter-spacing:-.063em;text-transform:uppercase;color:inherit}
 .studio-title .badge{position:absolute;width:.66em;height:.66em;border-radius:26%;box-shadow:0 6px 20px #0002}
-.studio-title .portrait{top:-10%;left:8%;border-radius:50%;object-fit:cover;border:2px solid #ffffff70;transform:rotate(-10deg)}
+.studio-title .portrait{top:-10%;left:8%;border-radius:50%;object-fit:cover;border:2px solid #ffffff70;transform:rotate(-5deg)}
 .studio-title .code{top:-15%;right:8%;transform:rotate(9deg);background:linear-gradient(135deg,#37dbee,#0676f3);border:1px solid #ffffff47}
 .studio-title .figma{bottom:-18%;right:5%;transform:rotate(10deg);background:#1c1d21;border:1px solid #ffffff32}
 .studio-title .hand{color:#faf8ef;width:.44em;height:.44em;bottom:-14%;left:4%;transform:rotate(-12deg);box-shadow:none}
-.signature{font:italic clamp(28px,3.8vw,60px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(26px,3.3vw,58px) auto 10px}
+.signature{font:italic clamp(27px,min(3.5vw,5.4svh),54px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(23px,4svh,44px) auto 10px}
 .studio-description{font-size:clamp(14px,1.22vw,20px);line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,var(--paper));margin:auto;max-width:min(92%,54ch);text-wrap:balance}
-.studio-actions{display:flex;gap:12px;justify-content:center;margin:30px auto clamp(40px,4.6vw,82px)}
-.studio-actions>*{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50px;font-size:14px;font-weight:600;padding:14px 27px;border:1px solid var(--line);transition:transform .2s}
+.studio-actions{display:flex;gap:12px;justify-content:center;margin:clamp(18px,3svh,26px) auto clamp(28px,5svh,58px)}
+.studio-actions>*{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50px;font-size:14px;font-weight:600;padding:12px 25px;border:1px solid var(--line);transition:transform .2s}
 .studio-actions button{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .studio-actions>*:hover{transform:translateY(-3px);border-color:currentColor}
 .studio-hero .hero-shots-window{position:relative;mask-image:none;left:min(0px,calc(50% - var(--card)*1.5 - var(--space)));width:max-content}
@@ -27,10 +27,10 @@ html body.portfolio-home .header{background:var(--paper);background:color-mix(in
 .portfolio-home .shot-slide img:not(:only-child){width:30%;height:98%;border-radius:5%}
 @media(max-width:760px){
 .portfolio-home{--card:80vw}
-.studio-title{font-size:16vw}
+.studio-title{font-size:15vw}
 .signature{font-size:min(7.5vw,38px)}
 .studio-actions>*{font-size:13px;padding:12px 18px}
-.studio-hero{padding:155px 0 34px}
+.studio-hero{padding:clamp(108px,15svh,140px) 0 34px}
 .studio-description{max-width:85%}
 .studio-title .badge{width:.73em;height:.73em}
 .studio-title .hand{width:.5em;height:.5em}
