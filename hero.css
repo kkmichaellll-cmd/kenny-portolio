@@ -11,7 +11,7 @@ html body.portfolio-home .header{background:var(--paper);background:color-mix(in
 .studio-title .code{top:-15%;right:8%;transform:rotate(9deg);background:linear-gradient(135deg,#37dbee,#0676f3);border:1px solid #ffffff47}
 .studio-title .figma{bottom:-18%;right:5%;transform:rotate(10deg);background:#1c1d21;border:1px solid #ffffff32}
 .studio-title .hand{color:#faf8ef;width:.44em;height:.44em;bottom:-14%;left:4%;transform:rotate(-12deg);box-shadow:none}
-.signature{font:italic clamp(27px,min(3.5vw,5.4svh),54px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(23px,4svh,44px) auto 10px}
+.signature{font:italic clamp(18.9px,min(2.45vw,3.78svh),37.8px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(23px,4svh,44px) auto 10px}
 .studio-description{font-size:clamp(14px,1.22vw,20px);line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,var(--paper));margin:auto;max-width:min(92%,54ch);text-wrap:balance}
 .studio-actions{display:flex;gap:12px;justify-content:center;margin:clamp(18px,3svh,26px) auto clamp(28px,5svh,58px)}
 .studio-actions>*{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50px;font-size:14px;font-weight:600;padding:12px 25px;border:1px solid var(--line);transition:transform .2s}
@@ -28,7 +28,7 @@ html body.portfolio-home .header{background:var(--paper);background:color-mix(in
 @media(max-width:760px){
 .portfolio-home{--card:80vw}
 .studio-title{font-size:15vw}
-.signature{font-size:min(7.5vw,38px)}
+.signature{font-size:min(5.25vw,26.6px)}
 .studio-actions>*{font-size:13px;padding:12px 18px}
 .studio-hero{padding:clamp(108px,15svh,140px) 0 34px}
 .studio-description{max-width:85%}
