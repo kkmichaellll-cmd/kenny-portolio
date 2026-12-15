@@ -5,19 +5,19 @@ html body.portfolio-home .header{background:var(--paper);background:color-mix(in
 .portfolio-home .page-menu nav{color:var(--ink)}
 .studio-hero{background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--ink) 7%,transparent) 0,transparent 57%),var(--paper);color:var(--ink);text-align:center;overflow:hidden;padding:clamp(122px,15svh,170px) 0 52px}
 .studio-title{position:relative;width:max-content;margin:auto;font-size:min(10.3vw,16svh,154px)}
-.studio-title h1{font:900 1em/.83 Satoshi,Arial,sans-serif;letter-spacing:-.063em;text-transform:uppercase;color:inherit}
-.studio-title .badge{position:absolute;width:.66em;height:.66em;border-radius:26%;box-shadow:0 6px 20px #0002}
-.studio-title .portrait{top:-10%;left:8%;border-radius:50%;object-fit:cover;border:2px solid #ffffff70;transform:rotate(-5deg)}
-.studio-title .code{top:-15%;right:8%;transform:rotate(9deg);background:linear-gradient(135deg,#37dbee,#0676f3);border:1px solid #ffffff47}
-.studio-title .figma{bottom:-18%;right:5%;transform:rotate(10deg);background:#1c1d21;border:1px solid #ffffff32}
-.studio-title .hand{color:#faf8ef;width:.44em;height:.44em;bottom:-14%;left:4%;transform:rotate(-12deg);box-shadow:none}
-.signature{font:italic clamp(18.9px,min(2.45vw,3.78svh),37.8px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(23px,4svh,44px) auto 10px}
-.studio-description{font-size:clamp(14px,1.22vw,20px);line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,var(--paper));margin:auto;max-width:min(92%,54ch);text-wrap:balance}
+.studio-title h1{font:900 1em/.89 Satoshi,Arial,sans-serif;letter-spacing:-.063em;text-transform:uppercase;color:inherit}
+.studio-title .badge{position:absolute;width:.57em;height:.57em;border-radius:26%;box-shadow:0 6px 20px #0002}
+.studio-title .portrait{top:-7%;left:7%;border-radius:50%;object-fit:cover;border:2px solid #ffffff70;transform:rotate(-5deg)}
+.studio-title .code{top:-12%;right:7%;transform:rotate(9deg);background:linear-gradient(135deg,#37dbee,#0676f3);border:1px solid #ffffff47}
+.studio-title .figma{bottom:-13%;right:-2%;transform:rotate(10deg);background:#1c1d21;border:1px solid #ffffff32}
+.studio-title .hand{color:#faf8ef;width:.38em;height:.38em;bottom:-11%;left:-1%;transform:rotate(-12deg);box-shadow:none}
+.signature{font:italic clamp(18.9px,min(2.45vw,3.78svh),37.8px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:clamp(28px,4.8svh,50px) auto 10px}
+.studio-description{font-size:clamp(14px,1.22vw,20px);line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,var(--paper));margin:auto;max-width:min(92%,60ch);text-wrap:balance}
 .studio-actions{display:flex;gap:12px;justify-content:center;margin:clamp(18px,3svh,26px) auto clamp(28px,5svh,58px)}
 .studio-actions>*{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50px;font-size:14px;font-weight:600;padding:12px 25px;border:1px solid var(--line);transition:transform .2s}
 .studio-actions button{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .studio-actions>*:hover{transform:translateY(-3px);border-color:currentColor}
-.studio-hero .hero-shots-window{position:relative;mask-image:none;left:min(0px,calc(50% - var(--card)*1.5 - var(--space)));width:max-content}
+.studio-hero .hero-shots-window{position:relative;mask-image:none;left:calc(50% - var(--card)*1.5 - var(--space));width:max-content}
 .studio-hero .hero-shots-group{gap:var(--space);padding-right:var(--space)}
 .portfolio-home .shots-track{gap:var(--space)}
 .portfolio-home :is(.hero-shots-group,.shots-track) :is(.hero-shot,.shot-slide){width:var(--card);flex:0 0 var(--card);height:calc(var(--card) / 1.5);transform:none;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;border-radius:clamp(14px,1.6vw,30px);box-shadow:none;gap:2%;background:transparent}
@@ -32,8 +32,8 @@ html body.portfolio-home .header{background:var(--paper);background:color-mix(in
 .studio-actions>*{font-size:13px;padding:12px 18px}
 .studio-hero{padding:clamp(108px,15svh,140px) 0 34px}
 .studio-description{max-width:85%}
-.studio-title .badge{width:.73em;height:.73em}
-.studio-title .hand{width:.5em;height:.5em}
+.studio-title .badge{width:.63em;height:.63em}
+.studio-title .hand{width:.43em;height:.43em}
 }
 
 @media (prefers-reduced-motion:no-preference){

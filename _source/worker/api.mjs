@@ -76,6 +76,16 @@ export function createAPI(seed){
    }
    data.editorialV1=true;
   }
+  // Curate only the original hero sequence. Preserve custom uploads, ordering and visibility.
+  if(!data.productHeroV1){
+   const baseline=[["hero-1", "assets/images/harvcoop-membership.jpg"], ["hero-2", "assets/images/flymsg-onboarding.png"], ["hero-3", "assets/images/case-studies/project-1-5-2.png"], ["hero-4", "assets/images/case-studies/project-4-6-1.png"], ["hero-5", "assets/images/case-studies/project-5-4-1.png"], ["hero-6", "assets/images/case-studies/project-3-4-2.png"], ["hero-shot-1", "assets/images/ui-shots/social-widgets.png"], ["hero-shot-2", "assets/images/ui-shots/crypto-wallet.png"], ["hero-shot-3", "assets/images/ui-shots/onboarding-question.png"], ["hero-shot-4", "assets/images/ui-shots/social-onboarding.png"], ["hero-shot-5", "assets/images/ui-shots/banking-dashboard.png"], ["hero-shot-13", "assets/images/ui-shots/contract-notifications.png"]];
+   const ordered=[...data.hero].sort((a,b)=>a.order-b.order);
+   if(ordered.length===baseline.length && ordered.every((x,i)=>x.id===baseline[i][0] && x.src===baseline[i][1] && x.published)){
+    const cards=[ordered[7],{"id": "flymsg-dashboard", "src": "assets/images/flymsg-dashboard.jpeg", "alt": "FlyMSG productivity dashboard", "layout": "project", "published": true, "order": 0},...[10, 1, 6, 5, 9, 3, 8, 0, 11, 4, 2].map(i=>ordered[i])];
+    data.hero=cards.map((x,order)=>({...x,order}));
+   }
+   data.productHeroV1=true;
+  }
   return data}
  return async function api(request,env){
  const path=new URL(request.url).pathname;
