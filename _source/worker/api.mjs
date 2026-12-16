@@ -86,6 +86,11 @@ export function createAPI(seed){
    }
    data.productHeroV1=true;
   }
+  if(!data.opinatiiV1){
+   const project=seed.projects.find(p=>p.id==='opinatii-photography');
+   if(project&&!data.projects.some(p=>p.id===project.id||p.liveUrl?.replace(/\/$/,'')===project.liveUrl))data.projects.push(structuredClone(project));
+   data.opinatiiV1=true;
+  }
   return data}
  return async function api(request,env){
  const path=new URL(request.url).pathname;

@@ -1,1 +1,1 @@
-For Vercel use root files and assets except _source. The update overlays Kenny-Portfolio-Top.zip. Admin and live data use the hosted service. To build hosted source, copy frontend files into _source/web and run npm run build from _source. Private uploads and credentials are not bundled.
+For Vercel use root files and assets except _source. The update overlays Kenny-Portfolio-Refined.zip. Admin and live data use the hosted service. To build hosted source, copy frontend files into _source/web and run npm run build from _source. Private uploads and credentials are not bundled.
